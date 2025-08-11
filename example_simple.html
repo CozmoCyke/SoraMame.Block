@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Exemple Simple - SoraMame Block</title>
+
+    <!--
+      CSS LIBRARIES
+      Nous incluons ici les feuilles de style nécessaires.
+      - bootstrap.min.css: pour la structure de base et le style.
+      - flat-ui.min.css: pour un design plus agréable.
+      - soramame.block.css: le style spécifique à l'éditeur de blocs.
+    -->
+    <link href="lib/css/bootstrap.min.css" rel="stylesheet">
+    <link href="lib/css/flat-ui.min.css" rel="stylesheet">
+    <link href="lib/css/soramame.block.css" rel="stylesheet">
+</head>
+<body>
+
+    <!--
+      BARRE DE NAVIGATION
+      Contient le titre et le bouton "Run" pour exécuter le code.
+    -->
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Exemple Simple</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <!-- Le clic sur ce lien appelle la fonction qui exécute les blocs -->
+                <li>
+                    <a href="#" onclick="SORAMAME_BLOCK.execCodeBlock(); return false;">
+                        <span class="glyphicon glyphicon-play"></span> Run
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!--
+      CONTENEUR PRINCIPAL
+      Organise la page en une grille (palette à gauche, éditeur à droite).
+    -->
+    <div class="container-fluid" style="padding-top: 60px;">
+        <div class="row">
+
+            <!--
+              PALETTE DE BLOCS
+              C'est la source des blocs que l'on peut glisser-déposer.
+              La classe "connect-area" est importante pour le glisser-déposer.
+            -->
+            <div class="col-xs-4">
+                <h4>Palette</h4>
+                <ol class="pallet-code block connect-area">
+                    <!--
+                      Un bloc "alert" basique.
+                      - "block-body" est ce que l'utilisateur voit.
+                      - "code-body" est le code JavaScript qui sera généré.
+                    -->
+                    <li class="basic-block">
+                        <div class="block-body">
+                            alert(<span class="exp-body item1">"Message"</span>);
+                        </div>
+                        <div class="code-body">
+                            alert(<span class="exp-body item1">"Message"</span>);
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <!--
+              ZONE D'ÉDITION
+              C'est ici que l'on construit le programme en assemblant les blocs.
+              La classe "serialize" indique à notre script que c'est cette zone
+              qu'il faut lire pour générer le code final.
+            -->
+            <div class="col-xs-8">
+                <h4>Zone d'édition</h4>
+                <ol class="block connect-area serialize">
+                    <!--
+                      Notre programme ! Un seul bloc qui affiche "Hello, World!".
+                      L'utilisateur peut modifier le texte en cliquant dessus.
+                    -->
+                    <li class="basic-block">
+                        <div class="block-body">
+                            alert(<span class="exp-body item1">"Hello, World!"</span>);
+                        </div>
+                        <div class="code-body">
+                            alert(<span class="exp-body item1">"Hello, World!"</span>);
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      SCRIPTS JAVASCRIPT
+      Essentiels pour le fonctionnement de la page.
+      - jquery.min.js: dépendance requise par les autres scripts.
+      - bootstrap.min.js: pour les fonctionnalités de la barre de navigation.
+      - jquery-sortable.js: gère le glisser-déposer des blocs.
+      - soramame.block.js: le coeur de l'éditeur de blocs.
+    -->
+    <script src="lib/js/vendor/jquery.min.js"></script>
+    <script src="lib/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="lib/js/jquery-sortable.js"></script>
+    <script type="text/javascript" src="lib/js/soramame.block.js"></script>
+</body>
+</html>

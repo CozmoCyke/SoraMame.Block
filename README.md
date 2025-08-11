@@ -31,6 +31,14 @@ Demo
   - http://www.catch.jp/program/soramame_block/example_turtle.html
 
 
+Tutorial
+--------
+
+* (French) Créer un exemple simple
+  - [Voir le tutoriel](./docs/TUTORIAL.fr.md)
+  - [Voir le fichier d'exemple](./example_simple.html)
+
+
 Development_guide
 ------------------
 
