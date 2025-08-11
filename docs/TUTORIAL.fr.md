@@ -50,8 +50,8 @@ Et ajoutez les scripts suivants juste avant la fin de la balise `</body>` :
 <!-- Scripts JavaScript (jQuery et l'éditeur de blocs) -->
 <script src="lib/js/vendor/jquery.min.js"></script>
 <script src="lib/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="lib/js/jquery-sortable.js"></script>
-<script type="text/javascript" src="lib/js/soramame.block.js"></script>
+<script src="lib/js/jquery-sortable.js"></script>
+<script src="lib/js/soramame.block.js"></script>
 ```
 *Note : Nous utilisons des chemins relatifs (`lib/...`) car notre fichier d'exemple `example_simple.html` se trouve à la racine du projet, et le dossier `lib` est un sous-dossier de la racine.*
 
